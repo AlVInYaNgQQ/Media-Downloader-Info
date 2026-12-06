@@ -1,188 +1,1254 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Media Downloader</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f9f9f9;
-        }
-        .container {
-            background-color: #ffffff;
-            padding: 30px 40px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            position: relative;
-        }
-        .lang-switch {
-            text-align: right;
-            margin-bottom: 15px;
-        }
-        .lang-btn {
-            background-color: #f0f2f5;
-            border: 1px solid #d9d9d9;
-            border-radius: 4px;
-            padding: 6px 12px;
-            cursor: pointer;
-            font-size: 0.9em;
-            color: #333;
-            transition: background-color 0.2s;
-        }
-        .lang-btn:hover {
-            background-color: #e4e6eb;
-        }
-        h1 {
-            color: #111;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-            margin-top: 0;
-        }
-        h2 {
-            color: #222;
-            margin-top: 28px;
-            font-size: 1.25em;
-        }
-        p, li {
-            font-size: 0.95em;
-            color: #444;
-        }
-        a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            font-size: 0.85em;
-            color: #777;
-        }
-        .hidden {
-            display: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Media Downloader Privacy Policy and ChangeLog.">
+  <title>Media Downloader - Information Center</title>
+
+  <!-- Markdown renderer and HTML sanitizer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-bg: #eff6ff;
+      --sidebar-width: 260px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    button { font: inherit; }
+
+    .layout { min-height: 100vh; }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-width);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 28px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary-bg);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+    }
+
+    .nav-label {
+      padding: 12px 10px 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      padding: 12px;
+      border-radius: 9px;
+      text-align: left;
+      cursor: pointer;
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 4px;
+      transition: .2s;
+    }
+
+    .nav-btn:hover { background: #f1f5f9; }
+
+    .nav-btn.active {
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 650;
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 18px 10px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .main {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      padding: 36px 48px 60px;
+    }
+
+    .topbar {
+      max-width: 900px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .lang-btn, .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 8px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .lang-btn:hover, .menu-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .menu-btn { display: none; }
+
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 42px 48px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, .025);
+      min-height: 500px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      color: #0f172a;
+      letter-spacing: -.5px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 36px 0 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      color: #1e293b;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-top: 24px;
+    }
+
+    p, li {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    li { margin: 7px 0; }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 30px;
+    }
+
+    .notice {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 13px 16px;
+      margin: 22px 0;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .footer {
+      max-width: 900px;
+      margin: 30px auto 0;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .markdown-body h1 { margin-top: 0; }
+
+    .markdown-body pre {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .markdown-body code {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: .9em;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+    }
+
+    .markdown-body blockquote {
+      margin: 20px 0;
+      padding: 8px 18px;
+      border-left: 3px solid #cbd5e1;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .markdown-body th { background: #f8fafc; }
+
+    .loading, .error {
+      text-align: center;
+      padding: 60px 15px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .error { color: #dc2626; }
+
+    .hidden { display: none !important; }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .4);
+      z-index: 90;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        width: 280px;
+      }
+
+      .sidebar.open { transform: translateX(0); }
+
+      .overlay.open { display: block; }
+
+      .main {
+        margin-left: 0;
+        padding: 18px 14px 36px;
+      }
+
+      .topbar { margin-bottom: 18px; }
+
+      .menu-btn { display: block; }
+
+      .content {
+        padding: 27px 21px;
+        border-radius: 10px;
+      }
+
+      h1 { font-size: 25px; }
+      h2 { font-size: 18px; }
+    }
+  </style>
 </head>
+
 <body>
-    <div class="container">
-        <div class="lang-switch">
-            <button class="lang-btn" onclick="toggleLang()" id="langBtn">切換至繁體中文</button>
-        </div>
+<div class="layout">
 
-        <!-- English Version -->
-        <div id="content-en">
-            <h1>Privacy Policy</h1>
-            <p><strong>Effective Date:</strong> December 7, 2026</p>
-            <p>This Privacy Policy describes how developer <strong>Alvin</strong> ("we", "us", or "our") collects, uses, and protects your information when you use the <strong>Media Downloader</strong> mobile application ("the App").</p>
-
-            <h2>1. Information Collection and Use</h2>
-            <p>To provide and improve the App's functionality, we may process the following types of information:</p>
-            <ul>
-                <li><strong>Media Links and Request Data:</strong> When you use the downloading or parsing features, the URLs or request parameters you input are sent to our backend servers for real-time processing. We do not permanently store your personal download history on our servers.</li>
-                <li><strong>Device and Advertising Identifiers:</strong> The App collects device-related information (such as Advertising ID, IP address, device model, and OS version) through third-party advertising services to display ads and analyze ad performance.</li>
-            </ul>
-
-            <h2>2. Third-Party Services and Data Sharing</h2>
-            <p>The App integrates the following third-party services to operate and provide features. These services may collect and process information in accordance with their own privacy policies:</p>
-            <ul>
-                <li>
-                    <strong>Google AdMob:</strong> We use Google AdMob to display advertisements within the App. Google may use device identifiers and cookies to serve personalized or non-personalized ads. Please review <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google's Privacy & Terms</a> to learn how Google handles data, or manage your ad preferences in your device settings.
-                </li>
-                <li>
-                    <strong>Amazon Web Services (AWS Lambda):</strong> We use AWS Lambda as our serverless backend computing service to process core app requests. All data transmissions are encrypted and used solely to execute the immediate request. For more details, please see the <a href="https://amazon.com" target="_blank" rel="noopener noreferrer">AWS Privacy Notice</a>.
-                </li>
-                <li>
-                    <strong>Discord Webhook:</strong> We use Discord Webhooks to transmit automated system notifications, anonymized error logs, and user-submitted feedback directly to our private developer management channel for troubleshooting and service improvement. We do not collect or transmit your personal Discord account information. Data transmitted through this integration is subject to the <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord Privacy Policy</a>.
-                </li>
-            </ul>
-
-            <h2>3. Data Security</h2>
-            <p>We value your data security and implement reasonable technical measures (such as HTTPS encryption) to protect data during transmission. However, no method of transmission over the internet or electronic storage is 100% secure.</p>
-
-            <h2>4. Children's Privacy</h2>
-            <p>The App is not intended for children under the age of 13 (or the minimum age required in your jurisdiction). We do not knowingly collect personally identifiable information from children.</p>
-
-            <h2>5. Changes to This Privacy Policy</h2>
-            <p>We may update this Privacy Policy from time to time. Any changes will be posted directly on this page with an updated "Effective Date." You are advised to review this page periodically for any changes.</p>
-
-            <h2>6. Contact Us</h2>
-            <p>If you have any questions, suggestions, or data-related requests regarding this Privacy Policy, please contact us at:</p>
-            <p><strong>Developer:</strong> Alvin<br>
-            <strong>Email:</strong> <a href="mailto:shun74123@gmail.com">shun74123@gmail.com</a></p>
-        </div>
-
-        <!-- Traditional Chinese Version -->
-        <div id="content-zh" class="hidden">
-            <h1>隱私權政策 (Privacy Policy)</h1>
-            <p><strong>生效日期：</strong>2026年12月7日</p>
-            <p>本隱私權政策旨在說明開發者 <strong>Alvin</strong>（以下簡稱「我們」）在您使用 <strong>Media Downloader</strong> 應用程式（以下簡稱「本應用程式」）時，如何收集、使用及保護您的資訊。</p>
-
-            <h2>1. 資訊收集與使用</h2>
-            <p>為了提供並改善本應用程式的功能，我們在運作過程中可能會處理以下類型的資訊：</p>
-            <ul>
-                <li><strong>媒體連結與請求資料：</strong>當您使用本應用程式的下載或解析功能時，您輸入的網址或請求參數會傳送至我們的後端伺服器進行即時處理。我們不會在伺服器上永久儲存您的個人下載歷史紀錄。</li>
-                <li><strong>裝置與廣告識別碼：</strong>本應用程式透過第三方廣告服務收集裝置相關資訊（如廣告 ID、IP 位址、裝置型號及作業系統版本），用於顯示廣告及分析廣告成效。</li>
-            </ul>
-
-            <h2>2. 第三方服務與資料分享</h2>
-            <p>本應用程式整合了以下第三方服務以維持運作與提供功能，這些第三方服務可能會依據其各自的隱私權政策收集與處理資訊：</p>
-            <ul>
-                <li>
-                    <strong>Google AdMob：</strong>我們使用 Google AdMob 在應用程式內提供廣告。Google 可能會使用裝置識別碼與 Cookie 來提供個人化或非個人化廣告。您可以參閱 <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google 隱私權與條款</a> 以了解 Google 如何處理資料，或透過裝置設定重設/停用個人化廣告。
-                </li>
-                <li>
-                    <strong>Amazon Web Services (AWS Lambda)：</strong>我們使用 AWS Lambda 作為無伺服器後端運算服務，以處理應用程式的核心功能請求。傳輸過程均經過加密處理，且僅用於執行當下的功能請求。更多資訊請參閱 <a href="https://amazon.com" target="_blank" rel="noopener noreferrer">AWS 隱私權聲明</a>。
-                </li>
-                <li>
-                    <strong>Discord Webhook：</strong>我們使用 Discord Webhook 將系統運作通知、匿名化的錯誤日誌（Error Logs）以及使用者主動提交的意見回饋，自動傳送至開發者的內部管理頻道，以利進行問題排查與服務優化。本應用程式不會收集或傳輸您的個人 Discord 帳號資訊。透過此機制傳輸的資料受 <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord 隱私權政策</a> 規範。
-                </li>
-            </ul>
-
-            <h2>3. 資料安全</h2>
-            <p>我們重視您的資訊安全，並採取合理的技術措施（例如 HTTPS 加密傳輸）保護資料在傳輸過程中的安全性。然而，網際網路傳輸或電子儲存方式皆無法保證 100% 絕對安全。</p>
-
-            <h2>4. 兒童隱私</h2>
-            <p>本應用程式不針對 13 歲（或您所在司法管轄區規定的其他最低年齡）以下的兒童設計，我們亦不會故意收集兒童的個人識別資訊。</p>
-
-            <h2>5. 隱私權政策之修訂</h2>
-            <p>我們可能會不時更新本隱私權政策。任何變更將會直接發布於此頁面，並更新頂端的「生效日期」。建議您定期查看本頁面以了解最新資訊。</p>
-
-            <h2>6. 聯絡我們</h2>
-            <p>如果您對本隱私權政策有任何疑問、建議或資料相關請求，請透過以下電子郵件與我們聯繫：</p>
-            <p><strong>開發者：</strong>Alvin<br>
-            <strong>聯絡信箱：</strong><a href="mailto:shun74123@gmail.com">shun74123@gmail.com</a></p>
-        </div>
-
-        <div class="footer">
-            &copy; 2026 Alvin. All rights reserved.
-        </div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">↓</div>
+      <span>Media Downloader</span>
     </div>
 
-    <script>
-        function toggleLang() {
-            const enDiv = document.getElementById('content-en');
-            const zhDiv = document.getElementById('content-zh');
-            const btn = document.getElementById('langBtn');
+    <div class="nav-label" data-i18n="navigation">Navigation</div>
 
-            if (enDiv.classList.contains('hidden')) {
-                enDiv.classList.remove('hidden');
-                zhDiv.classList.add('hidden');
-                btn.textContent = '切換至繁體中文';
-            } else {
-                enDiv.classList.add('hidden');
-                zhDiv.classList.remove('hidden');
-                btn.textContent = 'Switch to English';
-            }
-        }
-    </script>
+    <button class="nav-btn active" id="privacyNav"
+      onclick="navigate('privacy')">
+      <span class="nav-icon">🛡</span>
+      <span data-i18n="privacy">Privacy Policy</span>
+    </button>
+
+    <button class="nav-btn" id="changelogNav"
+      onclick="navigate('changelog')">
+      <span class="nav-icon">📋</span>
+      <span data-i18n="changelog">ChangeLog</span>
+    </button>
+
+    <div class="sidebar-footer">
+      <div>Media Downloader</div>
+      <div>© 2026 Alvin. All rights reserved.</div>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"
+    onclick="closeSidebar()"></div>
+
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="breadcrumb" id="breadcrumb">
+          Information Center / Privacy Policy
+        </div>
+      </div>
+
+      <button class="lang-btn" id="langBtn"
+        onclick="toggleLang()">繁體中文</button>
+    </div>
+
+    <article class="content">
+
+      <!-- PRIVACY POLICY -->
+
+      <section id="privacyContent">
+
+        <!-- English -->
+        <div id="content-en">
+
+          <h1>Privacy Policy</h1>
+          <div class="meta">
+            Effective Date: December 7, 2026
+          </div>
+
+          <p>
+            This Privacy Policy explains how developer
+            <strong>Alvin</strong> ("we", "us", or "our")
+            collects, uses, stores, and protects information
+            when you use the <strong>Media Downloader</strong>
+            mobile application ("the App").
+          </p>
+
+          <div class="notice">
+            By using the App, you acknowledge that you have
+            read this Privacy Policy. Where applicable law
+            requires consent, we will request it separately
+            through the appropriate consent mechanism.
+          </div>
+
+          <h2>1. Information We Collect</h2>
+
+          <p>
+            Depending on the features you use, the following
+            categories of information may be processed:
+          </p>
+
+          <ul>
+            <li>
+              <strong>Media URLs and Request Data:</strong>
+              URLs, request parameters, and related information
+              that you submit when using media parsing or
+              downloading features. This information may be
+              transmitted to our backend to process your request.
+            </li>
+            <li>
+              <strong>Device and Technical Information:</strong>
+              Device model, operating system version, app
+              version, IP address, and technical diagnostic
+              information may be processed by the App or
+              integrated service providers.
+            </li>
+            <li>
+              <strong>Advertising Information:</strong>
+              Google AdMob and its advertising partners may
+              process advertising identifiers, IP addresses,
+              device information, approximate location,
+              advertising interactions, and related signals
+              for advertising delivery, measurement, fraud
+              prevention, and personalization where permitted.
+            </li>
+            <li>
+              <strong>Feedback and Diagnostic Data:</strong>
+              If you voluntarily submit feedback or encounter
+              an application error, relevant information such
+              as your message, app version, and diagnostic
+              logs may be transmitted to our management
+              infrastructure.
+            </li>
+          </ul>
+
+          <h2>2. How We Use Information</h2>
+
+          <p>Information may be used for the following purposes:</p>
+
+          <ul>
+            <li>Providing media parsing and download functionality.</li>
+            <li>Processing requests through backend services.</li>
+            <li>Displaying and measuring advertisements.</li>
+            <li>Maintaining application stability and diagnosing errors.</li>
+            <li>Responding to user feedback and support requests.</li>
+            <li>Preventing abuse and protecting service security.</li>
+            <li>Complying with applicable legal obligations.</li>
+          </ul>
+
+          <h2>3. Advertising and Google AdMob</h2>
+
+          <p>
+            The App uses Google AdMob to display advertisements.
+            Google and its advertising partners may process
+            information such as advertising IDs, IP addresses,
+            device information, approximate location, and
+            interactions with advertisements.
+          </p>
+
+          <p>
+            Depending on your location, applicable laws, and
+            your consent or privacy choices, advertisements
+            may be personalized or non-personalized.
+          </p>
+
+          <ul>
+            <li>
+              <strong>Personalized Ads:</strong>
+              Advertising may be selected using information
+              about your interests, activity, or other
+              permitted signals.
+            </li>
+            <li>
+              <strong>Non-Personalized Ads:</strong>
+              Advertising may be selected using contextual
+              information, such as the current app context
+              and general location.
+            </li>
+            <li>
+              <strong>Ad Measurement and Security:</strong>
+              Information may also be processed to measure
+              advertising performance, detect invalid traffic,
+              and prevent fraud.
+            </li>
+          </ul>
+
+          <p>
+            Where required, we use Google's User Messaging
+            Platform (UMP) or applicable consent management
+            solutions to collect and communicate your
+            advertising privacy choices.
+          </p>
+
+          <p>
+            You can review Google's privacy information at
+            <a href="https://policies.google.com/privacy"
+              target="_blank" rel="noopener noreferrer">
+              Google Privacy Policy
+            </a>.
+          </p>
+
+          <h2>4. Third-Party Services</h2>
+
+          <p>
+            The App integrates third-party services to provide
+            its functionality. These providers may process
+            information under their own privacy policies.
+          </p>
+
+          <ul>
+            <li>
+              <strong>Google AdMob:</strong>
+              Advertising delivery, personalization, measurement,
+              and related services.
+              <a href="https://policies.google.com/privacy"
+                target="_blank" rel="noopener noreferrer">
+                Google Privacy Policy
+              </a>.
+            </li>
+
+            <li>
+              <strong>Amazon Web Services (AWS Lambda):</strong>
+              Serverless backend processing for application
+              requests. Information transmitted to the backend
+              is used to execute the requested operations.
+              <a href="https://aws.amazon.com/privacy/"
+                target="_blank" rel="noopener noreferrer">
+                AWS Privacy Notice
+              </a>.
+            </li>
+
+            <li>
+              <strong>Discord Webhooks:</strong>
+              Automated system notifications, diagnostic
+              information, and user-submitted feedback may
+              be transmitted to a private developer management
+              channel for troubleshooting and service improvement.
+              We do not request your personal Discord account
+              credentials for this integration.
+              <a href="https://discord.com/privacy"
+                target="_blank" rel="noopener noreferrer">
+                Discord Privacy Policy
+              </a>.
+            </li>
+          </ul>
+
+          <h2>5. Data Storage and Retention</h2>
+
+          <p>
+            Downloaded files, browser information, bookmarks,
+            and related application data may be stored locally
+            on your device, depending on the features you use.
+          </p>
+
+          <p>
+            Media URLs and request parameters sent to our
+            backend are processed to fulfill the requested
+            operation. We do not intend to maintain a permanent
+            personal download history on our backend servers.
+          </p>
+
+          <p>
+            Technical logs, error reports, and feedback may
+            remain with our infrastructure or service providers
+            for a period necessary for troubleshooting,
+            security, service operation, and legal compliance.
+            Their actual retention periods depend on the
+            relevant service configuration and requirements.
+          </p>
+
+          <h2>6. Data Sharing and International Transfers</h2>
+
+          <p>
+            We do not disclose information to third parties
+            except where necessary to provide the App, operate
+            integrated services, comply with legal obligations,
+            protect rights and security, or where you have
+            provided the required permission.
+          </p>
+
+          <p>
+            Our service providers may process information in
+            countries other than your country of residence.
+            Where applicable, appropriate safeguards are
+            used for international data transfers.
+          </p>
+
+          <h2>7. Data Security</h2>
+
+          <p>
+            We implement reasonable technical and organizational
+            measures, including HTTPS encryption for supported
+            network communications, to protect information.
+            However, no electronic transmission or storage
+            method can be guaranteed to be completely secure.
+          </p>
+
+          <h2>8. European Privacy Rights (GDPR)</h2>
+
+          <p>
+            If you are located in the European Economic Area
+            (EEA), the United Kingdom, or another jurisdiction
+            with similar data protection laws, you may have
+            the following rights, subject to applicable law:
+          </p>
+
+          <ul>
+            <li>Request access to your personal data.</li>
+            <li>Request correction of inaccurate information.</li>
+            <li>Request deletion of personal data.</li>
+            <li>Request restriction of certain processing.</li>
+            <li>Object to processing where applicable.</li>
+            <li>Request data portability where applicable.</li>
+            <li>Withdraw consent where processing is based on consent.</li>
+            <li>Lodge a complaint with your competent data protection authority.</li>
+          </ul>
+
+          <p>
+            Where required, personal data is processed on
+            an applicable legal basis, which may include
+            consent, performance of a contract, legitimate
+            interests, or compliance with legal obligations.
+          </p>
+
+          <p>
+            You may exercise your rights by contacting us
+            using the details in the Contact Us section.
+          </p>
+
+          <h2>9. United States Privacy Rights</h2>
+
+          <p>
+            Residents of certain US states may have privacy
+            rights under applicable state privacy laws,
+            including the California Consumer Privacy Act
+            (CCPA), as amended by the California Privacy
+            Rights Act (CPRA).
+          </p>
+
+          <p>Depending on the applicable law, these rights may include:</p>
+
+          <ul>
+            <li>Requesting access to personal information.</li>
+            <li>Requesting deletion or correction of personal information.</li>
+            <li>Opting out of the sale or sharing of personal information, where applicable.</li>
+            <li>Opting out of targeted advertising, where applicable.</li>
+            <li>Not being discriminated against for exercising privacy rights.</li>
+          </ul>
+
+          <p>
+            Advertising-related data processing by Google
+            and its partners may fall within certain legal
+            definitions of sharing or targeted advertising,
+            depending on the circumstances and applicable law.
+          </p>
+
+          <p>
+            Where applicable, you can use the privacy and
+            advertising choices provided through the App's
+            consent interface or relevant in-app privacy
+            options to manage your choices.
+          </p>
+
+          <h2>10. Children's Privacy</h2>
+
+          <p>
+            The App is not directed to children under the
+            age of 13, or the applicable minimum age in
+            your jurisdiction. We do not knowingly collect
+            personal information directly from children
+            in violation of applicable law.
+          </p>
+
+          <h2>11. Your Choices and Data Requests</h2>
+
+          <p>
+            You may contact us to request access to,
+            correction of, or deletion of personal
+            information that we control.
+          </p>
+
+          <p>
+            Please note that certain information may be
+            retained where required by law, necessary for
+            security purposes, or processed independently
+            by third-party service providers under their
+            own policies.
+          </p>
+
+          <h2>12. Changes to This Privacy Policy</h2>
+
+          <p>
+            We may update this Privacy Policy from time
+            to time. Changes will be published on this
+            page together with an updated effective date.
+          </p>
+
+          <p>
+            For application updates and release information,
+            please visit our
+            <a href="#changelog" onclick="navigate('changelog'); return false;">
+              ChangeLog
+            </a>.
+          </p>
+
+          <h2>13. Contact Us</h2>
+
+          <p>
+            If you have questions, privacy concerns, or
+            data-related requests, please contact:
+          </p>
+
+          <p>
+            <strong>Developer:</strong> Alvin<br>
+            <strong>Email:</strong>
+            <a href="mailto:shun74123@gmail.com">
+              shun74123@gmail.com
+            </a>
+          </p>
+
+        </div>
+
+        <!-- Traditional Chinese -->
+        <div id="content-zh" class="hidden">
+
+          <h1>隱私權政策</h1>
+          <div class="meta">生效日期：2026 年 12 月 7 日</div>
+
+          <p>
+            本隱私權政策旨在說明開發者
+            <strong>Alvin</strong>（以下簡稱「我們」）
+            在您使用 <strong>Media Downloader</strong>
+            應用程式（以下簡稱「本應用程式」）時，
+            如何收集、使用、儲存及保護您的資訊。
+          </p>
+
+          <div class="notice">
+            使用本應用程式即表示您已閱讀本政策。
+            如適用法律要求取得您的同意，我們會透過
+            相應的同意機制另行徵求。
+          </div>
+
+          <h2>1. 我們收集的資訊</h2>
+
+          <p>
+            根據您使用的功能，本應用程式可能處理以下類型的資訊：
+          </p>
+
+          <ul>
+            <li>
+              <strong>媒體網址與請求資料：</strong>
+              當您使用媒體解析或下載功能時，
+              您提交的網址、請求參數及相關資訊
+              可能會傳送至我們的後端伺服器進行處理。
+            </li>
+            <li>
+              <strong>裝置與技術資訊：</strong>
+              裝置型號、作業系統版本、應用程式版本、
+              IP 位址及技術診斷資訊，可能由本應用程式
+              或整合的第三方服務處理。
+            </li>
+            <li>
+              <strong>廣告相關資訊：</strong>
+              Google AdMob 及其廣告合作夥伴可能處理
+              廣告識別碼、IP 位址、裝置資訊、大致位置、
+              廣告互動紀錄及相關訊號，用於廣告投放、
+              成效衡量、詐欺防範，以及法律允許範圍內的
+              個人化廣告。
+            </li>
+            <li>
+              <strong>意見回饋與診斷資料：</strong>
+              當您主動提交意見回饋或遇到應用程式錯誤時，
+              您的訊息、應用程式版本及相關診斷日誌，
+              可能會傳送至開發者的管理系統。
+            </li>
+          </ul>
+
+          <h2>2. 資訊使用目的</h2>
+
+          <p>我們可能將資訊用於以下目的：</p>
+
+          <ul>
+            <li>提供媒體解析與下載功能。</li>
+            <li>透過後端服務處理應用程式請求。</li>
+            <li>顯示廣告及衡量廣告成效。</li>
+            <li>維護應用程式穩定性及排查錯誤。</li>
+            <li>回覆使用者意見與支援請求。</li>
+            <li>防止濫用行為並維護服務安全。</li>
+            <li>遵守適用的法律義務。</li>
+          </ul>
+
+          <h2>3. 廣告與 Google AdMob</h2>
+
+          <p>
+            本應用程式使用 Google AdMob 提供廣告。
+            Google 及其廣告合作夥伴可能處理廣告 ID、
+            IP 位址、裝置資訊、大致位置及廣告互動紀錄等資訊。
+          </p>
+
+          <p>
+            根據您所在的地區、適用法律及您的同意或隱私選擇，
+            本應用程式可能顯示個人化或非個人化廣告。
+          </p>
+
+          <ul>
+            <li>
+              <strong>個人化廣告：</strong>
+              在法律及使用者選擇允許的情況下，
+              廣告可能依據您的興趣、活動或其他允許的訊號進行選擇。
+            </li>
+            <li>
+              <strong>非個人化廣告：</strong>
+              廣告可能依據當前應用程式情境、
+              一般位置等上下文資訊進行選擇。
+            </li>
+            <li>
+              <strong>廣告衡量與安全：</strong>
+              相關資訊亦可能用於廣告成效衡量、
+              無效流量偵測及詐欺防範。
+            </li>
+          </ul>
+
+          <p>
+            在適用法律要求的情況下，我們會使用
+            Google User Messaging Platform（UMP）
+            或其他適用的同意管理機制，收集並傳遞您的廣告隱私選擇。
+          </p>
+
+          <p>
+            更多資訊請參閱
+            <a href="https://policies.google.com/privacy"
+              target="_blank" rel="noopener noreferrer">
+              Google 隱私權政策
+            </a>。
+          </p>
+
+          <h2>4. 第三方服務</h2>
+
+          <p>
+            本應用程式整合以下第三方服務以提供相關功能。
+            這些服務可能依據各自的隱私權政策處理資訊。
+          </p>
+
+          <ul>
+            <li>
+              <strong>Google AdMob：</strong>
+              用於廣告投放、個人化、成效衡量及相關服務。
+              <a href="https://policies.google.com/privacy"
+                target="_blank" rel="noopener noreferrer">
+                Google 隱私權政策
+              </a>。
+            </li>
+            <li>
+              <strong>Amazon Web Services（AWS Lambda）：</strong>
+              作為無伺服器後端運算服務，處理應用程式請求。
+              傳送至後端的資訊將用於執行使用者要求的操作。
+              <a href="https://aws.amazon.com/privacy/"
+                target="_blank" rel="noopener noreferrer">
+                AWS 隱私權聲明
+              </a>。
+            </li>
+            <li>
+              <strong>Discord Webhook：</strong>
+              系統自動通知、診斷資訊及使用者主動提交的意見回饋，
+              可能會傳送至開發者的私人管理頻道，
+              用於問題排查與服務改善。
+              此整合不會要求您提供個人的 Discord 帳號登入憑證。
+              <a href="https://discord.com/privacy"
+                target="_blank" rel="noopener noreferrer">
+                Discord 隱私權政策
+              </a>。
+            </li>
+          </ul>
+
+          <h2>5. 資料儲存與保留期限</h2>
+
+          <p>
+            根據您使用的功能，下載檔案、瀏覽資訊、
+            書籤及相關應用程式資料可能儲存在您的裝置本機。
+          </p>
+
+          <p>
+            傳送至我們後端的媒體網址及請求參數，
+            會用於完成您當下要求的操作。
+            我們不會以永久保存個人下載歷史紀錄為目的，
+            在後端伺服器維護此類資料。
+          </p>
+
+          <p>
+            技術日誌、錯誤報告及意見回饋，
+            可能由我們的基礎設施或服務提供者保留，
+            以滿足問題排查、安全維護、服務運作及法律要求。
+            實際保留期限依據相關服務設定與需求而定。
+          </p>
+
+          <h2>6. 資料分享與跨境傳輸</h2>
+
+          <p>
+            除了提供應用程式功能、運作整合服務、
+            遵守法律義務、保護權利與安全，
+            或取得必要授權的情況外，
+            我們不會任意向第三方揭露資訊。
+          </p>
+
+          <p>
+            我們的服務提供者可能在您居住國家以外的地區處理資訊。
+            在適用法律要求時，會採取適當的跨境資料傳輸保障措施。
+          </p>
+
+          <h2>7. 資料安全</h2>
+
+          <p>
+            我們採取合理的技術及組織措施，
+            包含對支援的網路通訊使用 HTTPS 加密傳輸，
+            以保護資訊安全。
+            然而，任何電子傳輸或儲存方式都無法保證絕對安全。
+          </p>
+
+          <h2>8. 歐洲地區使用者權利（GDPR）</h2>
+
+          <p>
+            如果您位於歐洲經濟區（EEA）、
+            英國或其他具有類似資料保護法律的司法管轄區，
+            您可能依法享有以下權利：
+          </p>
+
+          <ul>
+            <li>要求查閱您的個人資料。</li>
+            <li>要求更正不正確的個人資料。</li>
+            <li>要求刪除個人資料。</li>
+            <li>要求限制特定資料處理行為。</li>
+            <li>在適用情況下反對特定資料處理。</li>
+            <li>在適用情況下要求資料可攜權。</li>
+            <li>撤回以同意為基礎的資料處理授權。</li>
+            <li>向主管資料保護監管機關提出申訴。</li>
+          </ul>
+
+          <p>
+            在適用法律要求時，我們會依據適當的法律基礎處理個人資料，
+            包含使用者同意、履行契約、合法利益或遵守法律義務。
+          </p>
+
+          <p>
+            如需行使上述權利，請透過本政策中的聯絡方式與我們聯繫。
+          </p>
+
+          <h2>9. 美國地區使用者權利</h2>
+
+          <p>
+            部分美國州的居民可能依據當地隱私權法律享有特定權利，
+            包含《加州消費者隱私法》（CCPA）
+            及其修訂版本《加州隱私權法》（CPRA）。
+          </p>
+
+          <p>依據適用法律，您可能享有以下權利：</p>
+
+          <ul>
+            <li>要求查閱個人資訊。</li>
+            <li>要求刪除或更正個人資訊。</li>
+            <li>在適用情況下拒絕出售或分享個人資訊。</li>
+            <li>在適用情況下拒絕定向廣告。</li>
+            <li>不因行使隱私權而受到歧視。</li>
+          </ul>
+
+          <p>
+            Google 及其廣告合作夥伴處理的廣告相關資料，
+            依據實際情況及適用法律，
+            可能涉及法律所定義的資訊分享或定向廣告。
+          </p>
+
+          <p>
+            在適用情況下，您可以透過應用程式內的同意介面
+            或相關隱私設定，管理您的廣告與資料處理選擇。
+          </p>
+
+          <h2>10. 兒童隱私</h2>
+
+          <p>
+            本應用程式並非以 13 歲以下兒童，
+            或您所在地區法律規定的最低年齡以下兒童為目標對象。
+            我們不會明知而違反適用法律，直接收集兒童的個人資訊。
+          </p>
+
+          <h2>11. 使用者選擇與資料請求</h2>
+
+          <p>
+            您可以聯絡我們，要求查閱、更正或刪除
+            由我們控制的個人資訊。
+          </p>
+
+          <p>
+            請注意，部分資訊可能因法律要求、
+            安全維護需要，或第三方服務提供者依據自身政策獨立處理，
+            而無法立即刪除。
+          </p>
+
+          <h2>12. 隱私權政策修訂</h2>
+
+          <p>
+            我們可能不定期更新本隱私權政策。
+            任何修改都會發布於本頁面，
+            並同步更新生效日期。
+          </p>
+
+          <p>
+            如需了解應用程式版本更新及功能變更，
+            請參閱
+            <a href="#changelog"
+              onclick="navigate('changelog'); return false;">
+              ChangeLog 更新紀錄
+            </a>。
+          </p>
+
+          <h2>13. 聯絡我們</h2>
+
+          <p>
+            如果您對隱私權政策、資料處理或個人資料請求有任何疑問，
+            請透過以下方式與我們聯繫：
+          </p>
+
+          <p>
+            <strong>開發者：</strong>Alvin<br>
+            <strong>聯絡信箱：</strong>
+            <a href="mailto:shun74123@gmail.com">
+              shun74123@gmail.com
+            </a>
+          </p>
+
+        </div>
+      </section>
+
+      <!-- CHANGELOG -->
+
+      <section id="changelogContent" class="hidden">
+        <div id="markdownContent" class="markdown-body">
+          <div class="loading" data-i18n="loading">
+            Loading ChangeLog...
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <footer class="footer">
+      © 2026 Alvin. All rights reserved.
+      <br>
+      Media Downloader Information Center
+    </footer>
+  </main>
+</div>
+
+<script>
+  const CHANGELOG_URL =
+    'https://alvinyangqq.github.io/Media-Downloader-Info/ChangeLog.md';
+
+  let currentLang = 'en';
+  let currentPage = 'privacy';
+  let changelogLoaded = false;
+
+  const translations = {
+    en: {
+      navigation: 'Navigation',
+      privacy: 'Privacy Policy',
+      changelog: 'ChangeLog',
+      loading: 'Loading ChangeLog...',
+      error: 'Unable to load ChangeLog. Please try again later.',
+      retry: 'Retry',
+      breadcrumb: 'Information Center'
+    },
+    zh: {
+      navigation: '導覽選單',
+      privacy: '隱私權政策',
+      changelog: '更新紀錄',
+      loading: '正在載入更新紀錄...',
+      error: '無法載入更新紀錄，請稍後再試。',
+      retry: '重新載入',
+      breadcrumb: '資訊中心'
+    }
+  };
+
+  function updateLanguage() {
+    document.documentElement.lang =
+      currentLang === 'zh' ? 'zh-Hant' : 'en';
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (translations[currentLang][key]) {
+        el.textContent = translations[currentLang][key];
+      }
+    });
+
+    document.getElementById('content-en')
+      .classList.toggle('hidden', currentLang !== 'en');
+
+    document.getElementById('content-zh')
+      .classList.toggle('hidden', currentLang !== 'zh');
+
+    document.getElementById('langBtn').textContent =
+      currentLang === 'en' ? '繁體中文' : 'English';
+
+    updateBreadcrumb();
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'en' ? 'zh' : 'en';
+    updateLanguage();
+  }
+
+  function updateBreadcrumb() {
+    const t = translations[currentLang];
+
+    document.getElementById('breadcrumb').textContent =
+      `${t.breadcrumb} / ${
+        currentPage === 'privacy' ? t.privacy : t.changelog
+      }`;
+  }
+
+  function updateNavigation() {
+    document.getElementById('privacyNav')
+      .classList.toggle('active', currentPage === 'privacy');
+
+    document.getElementById('changelogNav')
+      .classList.toggle('active', currentPage === 'changelog');
+  }
+
+  function navigate(page) {
+    if (page !== 'privacy' && page !== 'changelog') return;
+
+    currentPage = page;
+
+    document.getElementById('privacyContent')
+      .classList.toggle('hidden', page !== 'privacy');
+
+    document.getElementById('changelogContent')
+      .classList.toggle('hidden', page !== 'changelog');
+
+    updateNavigation();
+    updateBreadcrumb();
+    closeSidebar();
+
+    const hash = page === 'privacy' ? '#privacy' : '#changelog';
+
+    if (location.hash !== hash) {
+      history.pushState({ page }, '', hash);
+    }
+
+    if (page === 'changelog' && !changelogLoaded) {
+      loadChangelog();
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function loadChangelog() {
+    const container = document.getElementById('markdownContent');
+    const t = translations[currentLang];
+
+    container.innerHTML =
+      `<div class="loading">${t.loading}</div>`;
+
+    try {
+      const response = await fetch(
+        CHANGELOG_URL + '?t=' + Date.now(),
+        { cache: 'no-store' }
+      );
+
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
+      }
+
+      const markdown = await response.text();
+
+      if (!window.marked || !window.DOMPurify) {
+        throw new Error('Markdown libraries unavailable');
+      }
+
+      const rendered = window.marked.parse(markdown);
+
+      container.innerHTML = window.DOMPurify.sanitize(rendered);
+
+      changelogLoaded = true;
+
+    } catch (error) {
+      console.error('ChangeLog loading error:', error);
+
+      container.innerHTML = `
+        <div class="error">
+          <p>${t.error}</p>
+          <button class="lang-btn" onclick="loadChangelog()">
+            ${t.retry}
+          </button>
+          <p>
+            <a href="${CHANGELOG_URL}"
+              target="_blank" rel="noopener noreferrer">
+              View original Markdown
+            </a>
+          </p>
+        </div>
+      `;
+    }
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
+  }
+
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  function syncRoute() {
+    const page = location.hash === '#changelog'
+      ? 'changelog'
+      : 'privacy';
+
+    currentPage = page;
+
+    document.getElementById('privacyContent')
+      .classList.toggle('hidden', page !== 'privacy');
+
+    document.getElementById('changelogContent')
+      .classList.toggle('hidden', page !== 'changelog');
+
+    updateNavigation();
+    updateBreadcrumb();
+
+    if (page === 'changelog' && !changelogLoaded) {
+      loadChangelog();
+    }
+
+    window.scrollTo({ top: 0 });
+  }
+
+  window.addEventListener('popstate', syncRoute);
+  window.addEventListener('hashchange', syncRoute);
+
+  updateLanguage();
+
+  if (location.hash) {
+    syncRoute();
+  } else {
+    history.replaceState({ page: 'privacy' }, '', '#privacy');
+  }
+</script>
+
 </body>
 </html>
