@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>隱私權政策 - Media Downloader</title>
+    <title>Privacy Policy - Media Downloader</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -19,11 +19,30 @@
             padding: 30px 40px;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .lang-switch {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .lang-btn {
+            background-color: #f0f2f5;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.9em;
+            color: #333;
+            transition: background-color 0.2s;
+        }
+        .lang-btn:hover {
+            background-color: #e4e6eb;
         }
         h1 {
             color: #111;
             border-bottom: 2px solid #eee;
             padding-bottom: 10px;
+            margin-top: 0;
         }
         h2 {
             color: #222;
@@ -48,52 +67,122 @@
             font-size: 0.85em;
             color: #777;
         }
+        .hidden {
+            display: none;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>隱私權政策 (Privacy Policy)</h1>
-        <p><strong>生效日期：</strong>2026年12月7日</p>
-        <p>本隱私權政策旨在說明開發者 <strong>Alvin</strong>（以下簡稱「我們」）在您使用 <strong>Media Downloader</strong> 應用程式（以下簡稱「本應用程式」）時，如何收集、使用及保護您的資訊。</p>
+        <div class="lang-switch">
+            <button class="lang-btn" onclick="toggleLang()" id="langBtn">切換至繁體中文</button>
+        </div>
 
-        <h2>1. 資訊收集與使用</h2>
-        <p>為了提供並改善本應用程式的功能，我們在運作過程中可能會處理以下類型的資訊：</p>
-        <ul>
-            <li><strong>媒體連結與請求資料：</strong>當您使用本應用程式的下載或解析功能時，您輸入的網址或請求參數會傳送至我們的後端伺服器進行即時處理。我們不會在伺服器上永久儲存您的個人下載歷史紀錄。</li>
-            <li><strong>裝置與廣告識別碼：</strong>本應用程式透過第三方廣告服務收集裝置相關資訊（如廣告 ID、IP 位址、裝置型號及作業系統版本），用於顯示廣告及分析廣告成效。</li>
-        </ul>
+        <!-- English Version -->
+        <div id="content-en">
+            <h1>Privacy Policy</h1>
+            <p><strong>Effective Date:</strong> December 7, 2026</p>
+            <p>This Privacy Policy describes how developer <strong>Alvin</strong> ("we", "us", or "our") collects, uses, and protects your information when you use the <strong>Media Downloader</strong> mobile application ("the App").</p>
 
-        <h2>2. 第三方服務與資料分享</h2>
-        <p>本應用程式整合了以下第三方服務以維持運作與提供功能，這些第三方服務可能會依據其各自的隱私權政策收集與處理資訊：</p>
-        <ul>
-            <li>
-                <strong>Google AdMob：</strong>我們使用 Google AdMob 在應用程式內提供廣告。Google 可能會使用裝置識別碼與 Cookie 來提供個人化或非個人化廣告。您可以參閱 <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google 隱私權與條款</a> 以了解 Google 如何處理資料，或透過裝置設定重設/停用個人化廣告。
-            </li>
-            <li>
-                <strong>Amazon Web Services (AWS Lambda)：</strong>我們使用 AWS Lambda 作為無伺服器後端運算服務，以處理應用程式的核心功能請求。傳輸過程均經過加密處理，且僅用於執行當下的功能請求。更多資訊請參閱 <a href="https://amazon.com" target="_blank" rel="noopener noreferrer">AWS 隱私權聲明</a>。
-            </li>
-            <li>
-                <strong>Discord：</strong>本應用程式可能提供前往 Discord 社群的連結，或透過 Discord Webhook 接收系統錯誤回報與使用者意見回饋。若您主動透過 Discord 聯繫我們或加入社群，您的帳號資訊與發言將受 <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord 隱私權政策</a> 規範。
-            </li>
-        </ul>
+            <h2>1. Information Collection and Use</h2>
+            <p>To provide and improve the App's functionality, we may process the following types of information:</p>
+            <ul>
+                <li><strong>Media Links and Request Data:</strong> When you use the downloading or parsing features, the URLs or request parameters you input are sent to our backend servers for real-time processing. We do not permanently store your personal download history on our servers.</li>
+                <li><strong>Device and Advertising Identifiers:</strong> The App collects device-related information (such as Advertising ID, IP address, device model, and OS version) through third-party advertising services to display ads and analyze ad performance.</li>
+            </ul>
 
-        <h2>3. 資料安全</h2>
-        <p>我們重視您的資訊安全，並採取合理的技術措施（例如 HTTPS 加密傳輸）保護資料在傳輸過程中的安全性。然而，網際網路傳輸或電子儲存方式皆無法保證 100% 絕對安全。</p>
+            <h2>2. Third-Party Services and Data Sharing</h2>
+            <p>The App integrates the following third-party services to operate and provide features. These services may collect and process information in accordance with their own privacy policies:</p>
+            <ul>
+                <li>
+                    <strong>Google AdMob:</strong> We use Google AdMob to display advertisements within the App. Google may use device identifiers and cookies to serve personalized or non-personalized ads. Please review <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google's Privacy & Terms</a> to learn how Google handles data, or manage your ad preferences in your device settings.
+                </li>
+                <li>
+                    <strong>Amazon Web Services (AWS Lambda):</strong> We use AWS Lambda as our serverless backend computing service to process core app requests. All data transmissions are encrypted and used solely to execute the immediate request. For more details, please see the <a href="https://amazon.com" target="_blank" rel="noopener noreferrer">AWS Privacy Notice</a>.
+                </li>
+                <li>
+                    <strong>Discord Webhook:</strong> We use Discord Webhooks to transmit automated system notifications, anonymized error logs, and user-submitted feedback directly to our private developer management channel for troubleshooting and service improvement. We do not collect or transmit your personal Discord account information. Data transmitted through this integration is subject to the <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord Privacy Policy</a>.
+                </li>
+            </ul>
 
-        <h2>4. 兒童隱私</h2>
-        <p>本應用程式不針對 13 歲（或您所在司法管轄區規定的其他最低年齡）以下的兒童設計，我們亦不會故意收集兒童的個人識別資訊。</p>
+            <h2>3. Data Security</h2>
+            <p>We value your data security and implement reasonable technical measures (such as HTTPS encryption) to protect data during transmission. However, no method of transmission over the internet or electronic storage is 100% secure.</p>
 
-        <h2>5. 隱私權政策之修訂</h2>
-        <p>我們可能會不時更新本隱私權政策。任何變更將會直接發布於此頁面，並更新頂端的「生效日期」。建議您定期查看本頁面以了解最新資訊。</p>
+            <h2>4. Children's Privacy</h2>
+            <p>The App is not intended for children under the age of 13 (or the minimum age required in your jurisdiction). We do not knowingly collect personally identifiable information from children.</p>
 
-        <h2>6. 聯絡我們</h2>
-        <p>如果您對本隱私權政策有任何疑問、建議或資料相關請求，請透過以下電子郵件與我們聯繫：</p>
-        <p><strong>開發者：</strong>Alvin<br>
-        <strong>聯絡信箱：</strong><a href="mailto:shun74123@gmail.com">shun74123@gmail.com</a></p>
+            <h2>5. Changes to This Privacy Policy</h2>
+            <p>We may update this Privacy Policy from time to time. Any changes will be posted directly on this page with an updated "Effective Date." You are advised to review this page periodically for any changes.</p>
+
+            <h2>6. Contact Us</h2>
+            <p>If you have any questions, suggestions, or data-related requests regarding this Privacy Policy, please contact us at:</p>
+            <p><strong>Developer:</strong> Alvin<br>
+            <strong>Email:</strong> <a href="mailto:shun74123@gmail.com">shun74123@gmail.com</a></p>
+        </div>
+
+        <!-- Traditional Chinese Version -->
+        <div id="content-zh" class="hidden">
+            <h1>隱私權政策 (Privacy Policy)</h1>
+            <p><strong>生效日期：</strong>2026年12月7日</p>
+            <p>本隱私權政策旨在說明開發者 <strong>Alvin</strong>（以下簡稱「我們」）在您使用 <strong>Media Downloader</strong> 應用程式（以下簡稱「本應用程式」）時，如何收集、使用及保護您的資訊。</p>
+
+            <h2>1. 資訊收集與使用</h2>
+            <p>為了提供並改善本應用程式的功能，我們在運作過程中可能會處理以下類型的資訊：</p>
+            <ul>
+                <li><strong>媒體連結與請求資料：</strong>當您使用本應用程式的下載或解析功能時，您輸入的網址或請求參數會傳送至我們的後端伺服器進行即時處理。我們不會在伺服器上永久儲存您的個人下載歷史紀錄。</li>
+                <li><strong>裝置與廣告識別碼：</strong>本應用程式透過第三方廣告服務收集裝置相關資訊（如廣告 ID、IP 位址、裝置型號及作業系統版本），用於顯示廣告及分析廣告成效。</li>
+            </ul>
+
+            <h2>2. 第三方服務與資料分享</h2>
+            <p>本應用程式整合了以下第三方服務以維持運作與提供功能，這些第三方服務可能會依據其各自的隱私權政策收集與處理資訊：</p>
+            <ul>
+                <li>
+                    <strong>Google AdMob：</strong>我們使用 Google AdMob 在應用程式內提供廣告。Google 可能會使用裝置識別碼與 Cookie 來提供個人化或非個人化廣告。您可以參閱 <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google 隱私權與條款</a> 以了解 Google 如何處理資料，或透過裝置設定重設/停用個人化廣告。
+                </li>
+                <li>
+                    <strong>Amazon Web Services (AWS Lambda)：</strong>我們使用 AWS Lambda 作為無伺服器後端運算服務，以處理應用程式的核心功能請求。傳輸過程均經過加密處理，且僅用於執行當下的功能請求。更多資訊請參閱 <a href="https://amazon.com" target="_blank" rel="noopener noreferrer">AWS 隱私權聲明</a>。
+                </li>
+                <li>
+                    <strong>Discord Webhook：</strong>我們使用 Discord Webhook 將系統運作通知、匿名化的錯誤日誌（Error Logs）以及使用者主動提交的意見回饋，自動傳送至開發者的內部管理頻道，以利進行問題排查與服務優化。本應用程式不會收集或傳輸您的個人 Discord 帳號資訊。透過此機制傳輸的資料受 <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord 隱私權政策</a> 規範。
+                </li>
+            </ul>
+
+            <h2>3. 資料安全</h2>
+            <p>我們重視您的資訊安全，並採取合理的技術措施（例如 HTTPS 加密傳輸）保護資料在傳輸過程中的安全性。然而，網際網路傳輸或電子儲存方式皆無法保證 100% 絕對安全。</p>
+
+            <h2>4. 兒童隱私</h2>
+            <p>本應用程式不針對 13 歲（或您所在司法管轄區規定的其他最低年齡）以下的兒童設計，我們亦不會故意收集兒童的個人識別資訊。</p>
+
+            <h2>5. 隱私權政策之修訂</h2>
+            <p>我們可能會不時更新本隱私權政策。任何變更將會直接發布於此頁面，並更新頂端的「生效日期」。建議您定期查看本頁面以了解最新資訊。</p>
+
+            <h2>6. 聯絡我們</h2>
+            <p>如果您對本隱私權政策有任何疑問、建議或資料相關請求，請透過以下電子郵件與我們聯繫：</p>
+            <p><strong>開發者：</strong>Alvin<br>
+            <strong>聯絡信箱：</strong><a href="mailto:shun74123@gmail.com">shun74123@gmail.com</a></p>
+        </div>
 
         <div class="footer">
             &copy; 2026 Alvin. All rights reserved.
         </div>
     </div>
+
+    <script>
+        function toggleLang() {
+            const enDiv = document.getElementById('content-en');
+            const zhDiv = document.getElementById('content-zh');
+            const btn = document.getElementById('langBtn');
+
+            if (enDiv.classList.contains('hidden')) {
+                enDiv.classList.remove('hidden');
+                zhDiv.classList.add('hidden');
+                btn.textContent = '切換至繁體中文';
+            } else {
+                enDiv.classList.add('hidden');
+                zhDiv.classList.remove('hidden');
+                btn.textContent = 'Switch to English';
+            }
+        }
+    </script>
 </body>
 </html>
