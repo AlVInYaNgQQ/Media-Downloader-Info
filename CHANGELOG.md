@@ -1,5 +1,11 @@
 # 📱 App 更新日誌 (Changelog)
 
+## [0.50.0](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/compare/v0.49.0...v0.50.0) (2026-12-07)
+
+### ✨ 新功能 (Features)
+
+* **ads:** 重構廣告架構並新增 Google AdMob 橫幅廣告 ([5f4fd3d](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/commit/5f4fd3df9c11f7b3f2431dcd89e3fd7390b14ac5))
+
 ## [0.49.0](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/compare/v0.48.0...v0.49.0) (2026-12-06)
 
 ### ✨ 新功能 (Features)
