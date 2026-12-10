@@ -1,5 +1,15 @@
 # 📱 App 更新日誌 (Changelog)
 
+## [0.51.0](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/compare/v0.50.0...v0.51.0) (2026-12-10)
+
+### ✨ 新功能 (Features)
+
+* **ads:** 新增 Ad Inspector 測試按鈕與更新廣告設定 ([e7d353b](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/commit/e7d353b2534e172033d08f737d607a894f2594da))
+* **android:** 更新應用程式圖示 ([94c63a9](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/commit/94c63a929a686defa7fd3c7b3227726f2a980a95))
+* **browser:** 優化瀏覽器上下文選單與下載行為 ([8633c4f](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/commit/8633c4f30cc05cf326af1fc2f649b5cbff0a55dc))
+* **downloader:** 改進媒體請求的來源資訊保留與重新導向處理 ([799973d](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/commit/799973d5207c1c11e8259a0988e3538686a1c7b0))
+* **downloader:** 強化檔案名稱處理並新增 HTTP 任務清理機制 ([9fc86c0](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/commit/9fc86c0b3b5639441924de68b8db140a037a9f19))
+
 ## [0.50.0](https://github.com/AlVInYaNgQQ/MediaDownloader-APP/compare/v0.49.0...v0.50.0) (2026-12-07)
 
 ### ✨ 新功能 (Features)
